@@ -13,3 +13,28 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+model Client {
+  id        String   @id @default(uuid())
+  type      ClientType
+  name      String
+  document  String   @unique
+  createdAt DateTime @default(now())
+
+  documents Document[]
+}
+
+model Document {
+  id        String   @id @default(uuid())
+  type      String
+  url       String
+  createdAt DateTime @default(now())
+  
+  clientId String
+  client   Client   @relation(fields: [clientId], references: [id])
+}
+
+enum ClientType {
+  PERSONA
+  EMPRESA
+}
