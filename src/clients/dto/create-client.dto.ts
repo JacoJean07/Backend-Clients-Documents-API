@@ -1,4 +1,4 @@
-import { IsEnum, IsNotEmpty, IsString, Length } from 'class-validator';
+import { IsEnum, IsNotEmpty, IsOptional, IsString, Length } from 'class-validator';
 
 export enum ClientTypeDto {
     PERSONA = 'PERSONA',
@@ -7,13 +7,15 @@ export enum ClientTypeDto {
 
 export class CreateClientDto {
     @IsString()
-    @IsNotEmpty()
+    @IsOptional()
     name: string;
 
     @IsString()
+    @IsOptional()
     @Length(10, 13)
     document: string;
 
+    @IsOptional()
     @IsEnum(ClientTypeDto)
     type: ClientTypeDto;
 }
